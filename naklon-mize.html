@@ -40,6 +40,17 @@ h1{font-weight:800;font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:
 .err{background:#fde7ef;color:#7a0a44;border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0}
 .note{font-size:14px;color:var(--mute);margin:12px 0}
 .note b{color:var(--ink)}
+.lvl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lh b{font-size:22px;font-weight:800}
+.lh span{font-size:14px;color:var(--mute)}
+.lplan{font-size:20px;font-weight:600;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.dots i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.dots i.on{background:var(--tgt)}
+.lnote{font-size:14px;color:var(--mute);margin-bottom:10px}
+.lvl .seg button{font-size:14px}
+tr.cur td{font-weight:800;color:var(--tgt)}
 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--mute);font-weight:600}
@@ -65,14 +76,19 @@ h2{font-size:20px;font-weight:800;margin:22px 0 6px}
 <button class="main" id="go">Začni</button>
 <div id="err" class="err" hidden></div>
 
-<div class="grp"><label>Ciljni naklon</label>
-  <div class="seg" id="tg"><button data-v="30">30°</button><button data-v="45">45°</button><button data-v="60">60°</button></div></div>
-<div class="grp"><label>Čas v naklonu</label>
-  <div class="seg" id="du"><button data-v="60">1 min</button><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="300">5 min</button></div></div>
+<div class="lvl">
+  <div class="lh"><b id="lvN">Stopnja 1</b><span id="lvF">1× na dan, zvečer</span></div>
+  <div class="lplan" id="lvP">20° · 1 min · 2 ponovitvi</div>
+  <div class="dots" id="lvD"></div>
+  <div class="lnote" id="lvT"></div>
+  <div class="seg"><button id="down">Noga slabše – nazaj</button><button id="up">Preskoči naprej</button></div>
+</div>
 <button class="sec" id="cal">Nastavi 0° (miza vodoravno)</button>
 
-<p class="note"><b>Zvoki:</b> dva piska = cilj dosežen · en pisk = vsaka minuta · trije dolgi = čas je, počasi gor · nizek ton = več kot 65°, spusti se.</p>
-<p class="note"><b>Načrt:</b> 1. teden 20–30° po 1–2 min. Nato postopoma 45–60° po 3–5 min, 1–2× na dan. Takoj nehaj, če bolečina gre navzdol po nogi, ali ob glavobolu ali pritisku v očeh.</p>
+<p class="note"><b>Zvoki:</b> glas pove ponovitev in kdaj si končal za danes · dva piska = cilj dosežen · en pisk = vsaka minuta · trije dolgi = čas je, počasi gor · nizek ton = več kot 65°, spusti se.</p>
+<h2>Stopnje</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Stopnja</th><th>Kot</th><th>Čas</th><th>Ponovitve</th><th>Dni</th></tr></thead><tbody id="lvTab"></tbody></table></div>
+<p class="note">Ena ponovitev šteje, ko zdržiš ves čas pri ciljnem kotu. Med ponovitvami se za pol minute dvigni. Ko opraviš vse ponovitve dneva, se šteje dan. Po zadostnem številu dni gre aplikacija sama na naslednjo stopnjo. <b>Takoj nehaj</b>, če gre bolečina navzdol po nogi, ali ob glavobolu ali pritisku v očeh. Če je noga naslednji dan slabša, tapni »Noga slabše – nazaj«.</p>
 
 <h2>Dnevnik</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Dan</th><th>Ura</th><th>Čas</th><th>Največ</th></tr></thead><tbody id="log"></tbody></table></div>
@@ -83,8 +99,11 @@ h2{font-size:20px;font-weight:800;margin:22px 0 6px}
 {
 const $=id=>document.getElementById(id);
 const LS='naklon-v1';
-let S={target:30,dur:120,ref:null,log:[]};
+const LV=[{a:20,m:1,r:2,n:4},{a:30,m:1,r:3,n:4},{a:30,m:2,r:3,n:5},{a:45,m:2,r:3,n:5},{a:45,m:3,r:3,n:6},{a:60,m:3,r:2,n:0}];
+const freq=i=>i<3?'1× na dan, zvečer':'1–2× na dan: po službi in zvečer';
+let S={target:20,dur:60,ref:null,log:[],lvl:0,prog:0,days:{},lastDone:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+const applyLvl=()=>{const l=LV[S.lvl];S.target=l.a;S.dur=l.m*60};
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
@@ -141,7 +160,16 @@ document.addEventListener('visibilitychange',async()=>{if(running&&document.visi
 
 function endSess(){
   if(!sess)return; const d=(Date.now()-sess.start)/1000;
-  if(d>=10){const t=new Date(sess.start);S.log.unshift({d:today(),t:pad(t.getHours())+':'+pad(t.getMinutes()),s:Math.round(d),m:Math.round(sess.max)});S.log=S.log.slice(0,200);save();renderLog()}
+  if(d>=10){const t=new Date(sess.start);S.log.unshift({d:today(),t:pad(t.getHours())+':'+pad(t.getMinutes()),s:Math.round(d),m:Math.round(sess.max)});S.log=S.log.slice(0,200);
+    const l=LV[S.lvl], k=today();
+    if(d>=S.dur-5&&sess.max>=S.target-5){
+      S.days[k]=(S.days[k]||0)+1; const n=S.days[k];
+      if(n>=l.r&&S.lastDone!==k){S.lastDone=k;S.prog++;
+        if(l.n&&S.prog>=l.n){S.lvl++;S.prog=0;applyLvl();setTimeout(()=>say('Končano za danes. Naslednjič stopnja '+(S.lvl+1)+'.'),300)}
+        else setTimeout(()=>say('Končano za danes.'),300)}
+      else if(n<l.r)setTimeout(()=>say('Ponovitev '+n+' od '+l.r+'. Počivaj pol minute.'),300);
+    }
+    save();renderLog();renderLvl()}
   sess=null;
 }
 
@@ -197,7 +225,19 @@ function seg(id,key){
   const upd=()=>b.forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===S[key]));
   b.forEach(x=>x.onclick=()=>{S[key]=+x.dataset.v;save();upd();draw(angle)});upd();
 }
-seg('tg','target');seg('du','dur');
+function renderLvl(){
+  const i=S.lvl,l=LV[i],n=S.days[today()]||0;
+  $('lvN').textContent='Stopnja '+(i+1)+' od '+LV.length;
+  $('lvF').textContent=freq(i);
+  $('lvP').textContent=l.a+'° · '+l.m+' min · '+l.r+' ponovitv'+(l.r===2?'i':'e')+' · danes '+Math.min(n,l.r)+'/'+l.r;
+  $('lvD').innerHTML=l.n?Array.from({length:l.n},(_,j)=>'<i class="'+(j<S.prog?'on':'')+'"></i>').join(''):'';
+  $('lvT').textContent=l.n?('Še '+(l.n-S.prog)+' '+((l.n-S.prog)===1?'dan':'dni')+' do stopnje '+(i+2)+'.'):'Vzdrževanje: ostani tu, več ni treba.';
+  $('lvTab').innerHTML=LV.map((x,j)=>'<tr class="'+(j===i?'cur':'')+'"><td>'+(j+1)+'</td><td>'+x.a+'°</td><td>'+x.m+' min</td><td>'+x.r+'×</td><td>'+(x.n||'naprej')+'</td></tr>').join('');
+  draw(angle);
+}
+$('down').onclick=()=>{S.lvl=Math.max(0,S.lvl-1);S.prog=0;applyLvl();save();renderLvl()};
+$('up').onclick=()=>{S.lvl=Math.min(LV.length-1,S.lvl+1);S.prog=0;applyLvl();save();renderLvl()};
+applyLvl();renderLvl();
 $('go').onclick=()=>running?stop():start();
 $('cal').onclick=()=>{
   if(!g){showErr(src==='o'?'Ta telefon daje le orientacijo; 0° je že vodoravno.':'Najprej tapni Začni.');return}
