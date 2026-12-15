@@ -1,0 +1,546 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Krepitev hrbta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: same family as "Vaje za hrbet" — one phone-first column, guided full-screen runner. Accent: deep green for strength work, ink blue kept for the therapist's handwritten notes. */
+:root{
+  --bg:#f3f6f4; --card:#ffffff; --fg:#17201b; --muted:#5a685f; --line:#dde6e0;
+  --acc:#1f7a4f; --acc-soft:#e2f2e9; --ink:#1d4ea8; --ink-soft:#e4ecfa;
+  --good:#1f8a5b; --good-soft:#e1f3ea; --warn:#b4541a; --warn-soft:#fbeadf; --bad:#c0322b;
+  --skin:#e6b896; --skin2:#cf9f7d; --hair:#3e2b22; --shirt:#4f74a8; --shirt2:#3d5e8c; --pants:#59606c; --pants2:#474d58; --sock:#2c3038; --mat:#cfd8e2;
+  --ff-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --ff-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1713; --card:#17211c; --fg:#e7efe9; --muted:#9baba1; --line:#28352e;
+  --acc:#5cc594; --acc-soft:#163126; --ink:#7ea6f2; --ink-soft:#1d2a44;
+  --good:#5cc597; --good-soft:#163227; --warn:#f0a06a; --warn-soft:#3a2416; --bad:#f07a72; --shirt:#5b82b8; --shirt2:#47699a; --pants:#6b7380; --pants2:#575e6a; --sock:#3a3f49; --mat:#2f3d36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1713; --card:#17211c; --fg:#e7efe9; --muted:#9baba1; --line:#28352e;
+  --acc:#5cc594; --acc-soft:#163126; --ink:#7ea6f2; --ink-soft:#1d2a44;
+  --good:#5cc597; --good-soft:#163227; --warn:#f0a06a; --warn-soft:#3a2416; --bad:#f07a72; --shirt:#5b82b8; --shirt2:#47699a; --pants:#6b7380; --pants2:#575e6a; --sock:#3a3f49; --mat:#2f3d36; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--ff-display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.15rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+header .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.hand{font-style:italic;color:var(--ink);font-size:.92rem;margin:4px 0 0}
+.status{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem;background:var(--acc-soft);color:var(--acc)}
+.pill.todo{background:var(--warn-soft);color:var(--warn)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;padding:6px 14px}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--card);font-weight:700}
+.cue{border-radius:var(--r);padding:12px 16px;background:var(--acc-soft);font-size:.95rem}
+.cue b{color:var(--acc)}
+.group{display:flex;flex-direction:column;gap:12px}
+.group > .eyebrow{margin-top:6px}
+.ex{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;min-width:38px;height:34px;border-radius:17px;padding:0 8px;background:var(--acc-soft);color:var(--acc);font-family:var(--ff-display);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.ex > div:not(.num){min-width:0;flex:1}
+.ex p{margin:4px 0 0}
+.meta2{font-size:.82rem;color:var(--muted);margin-top:4px}
+.ex.done .num{background:var(--good);color:var(--card)}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px 14px;min-height:44px}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.ghost{background:transparent}
+button.small{min-height:36px;padding:6px 12px;font-size:.9rem}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{border-radius:var(--r);padding:14px 16px;background:var(--warn-soft)}
+.note h2{color:var(--warn);font-size:1rem;margin-bottom:6px}
+.note ul{margin:0;padding-left:18px}
+.hist{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hist th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+.hist td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+/* runner */
+#run{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:12px;overflow-y:auto;
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+#run .top{width:100%;max-width:520px;display:flex;justify-content:space-between;gap:8px}
+#run .exname{font-family:var(--ff-display);font-weight:600;font-size:1.05rem;max-width:460px}
+#run .phase{font-family:var(--ff-display);font-size:clamp(1.9rem,9vw,2.8rem);font-weight:800;line-height:1.1}
+#run .sub{max-width:440px;color:var(--muted)}
+.ring{position:relative;width:min(66vw,260px);aspect-ratio:1;max-width:100%}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--ff-display);font-weight:800;font-size:clamp(2.6rem,14vw,4rem);font-variant-numeric:tabular-nums}
+.ring .t small{display:block;font-family:var(--ff-body);font-weight:400;font-size:.95rem;color:var(--muted)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ctrl button{min-width:104px}
+.prog{width:100%;max-width:520px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);width:0}
+.fig{display:block;width:100%;max-width:320px;margin:8px 0 2px}
+.fig svg,#runFig svg{display:block;width:100%;height:auto}
+#runFig{width:min(88vw,430px)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fizioterapija Zrnec · krepitev mišične moči · ledvena hrbtenica</div>
+    <h1>Krepitev hrbta</h1>
+    <div class="meta"><span>1× na dan, kadarkoli</span><span id="syncState">Shranjevanje …</span></div>
+  </header>
+
+  <section class="card" aria-labelledby="hToday">
+    <div class="status">
+      <h2 id="hToday">Danes</h2>
+      <span class="pill todo" id="todayPill">še ni opravljeno</span>
+    </div>
+    <p class="muted" id="todayInfo" style="margin:6px 0 0"></p>
+    <div class="status" style="margin-top:12px">
+      <span class="muted" style="font-size:.9rem">Ponovitev na vajo:</span>
+      <div class="seg" role="group" aria-label="Število ponovitev">
+        <button id="r10" aria-pressed="true">10×</button><button id="r15" aria-pressed="false">15×</button>
+      </div>
+    </div>
+    <p class="hand">10×, kasneje 15×</p>
+    <div class="btns"><button class="primary" id="goAll">Začni celoten program · ~<span id="estMin">15</span> min</button><button class="ghost" id="markAll">+ opravil brez časovnika</button></div>
+  </section>
+
+  <div class="cue"><b>Pred vsako vajo:</b> potegni popek noter in/ali stisni mišice medeničnega dna. Zadrži, dokler vaja ni izvedena.</div>
+
+  <section class="card group" aria-labelledby="hEx" id="exList">
+    <h2 id="hEx">Vaje</h2>
+  </section>
+
+  <section class="note" aria-labelledby="hRule">
+    <h2 id="hRule">Pozor</h2>
+    <ul>
+      <li>Vaje naj ne povzročajo bolečine v nogi. Če se bolečina širi niže po nogi ali se pojavi mravljinčenje, vajo izpusti in povej Barbari (040 955 678).</li>
+      <li>Pri raztezanju desne noge se lahko pojavi vlečenje za kolenom. Ostro zbadanje po nogi pomeni, da nogo spusti nižje.</li>
+      <li>Vaje v izteg iz aplikacije »Vaje za hrbet« ostanejo, to so dodatne vaje.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="hHist">
+    <h2 id="hHist" style="margin-bottom:8px">Dnevnik</h2>
+    <div style="overflow-x:auto"><table class="hist"><thead><tr><th>Dan</th><th>Ura</th><th>Ponovitev</th><th>Vaje</th></tr></thead><tbody id="histBody"></tbody></table></div>
+    <p class="muted" id="histEmpty" style="margin:8px 0 0;font-size:.9rem">Ko opraviš prvi program, se tu pokaže vnos.</p>
+  </section>
+</div>
+
+<div id="run" hidden role="dialog" aria-modal="true" aria-labelledby="runPhase">
+  <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px">
+    <div class="top"><span class="eyebrow" id="runPos"></span><span class="eyebrow" id="runStep"></span></div>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="exname" id="runEx"></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+    <div id="runFig" aria-hidden="true"></div>
+    <div class="phase" id="runPhase"></div>
+    <div class="sub" id="runSub"></div>
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+      <div class="t"><div><span id="runTime">0</span><small id="runRep"></small></div></div></div>
+  </div>
+  <div class="ctrl"><button id="bPause">Pavza</button><button id="bSkip">Naprej</button><button id="bSkipEx">Preskoči vajo</button><button class="ghost" id="bStop">Prekini</button></div>
+</div>
+
+<script>
+// Generic articulated figure (side view, head left). Angles in degrees, 0 = right, 90 = down (SVG).
+const RIG = (function(){
+  const R = Math.PI/180;
+  const V = (x,y) => ({x,y});
+  const add = (a,b) => V(a.x+b.x, a.y+b.y), mul = (a,k) => V(a.x*k, a.y*k), sub = (a,b) => V(a.x-b.x, a.y-b.y);
+  const len = a => Math.hypot(a.x,a.y), nrm = a => { const l = len(a)||1; return V(a.x/l, a.y/l); };
+  const dir = a => V(Math.cos(a*R), Math.sin(a*R));
+  const f1 = n => Math.round(n*10)/10;
+  function capsule(A,B,rA,rB,fill){
+    const d = nrm(sub(B,A)), n = V(-d.y, d.x);
+    const p = [add(A,mul(n,rA)), add(B,mul(n,rB)), sub(B,mul(n,rB)), sub(A,mul(n,rA))];
+    return '<polygon points="'+p.map(q=>f1(q.x)+','+f1(q.y)).join(' ')+'" fill="'+fill+'"/>'+
+      '<circle cx="'+f1(A.x)+'" cy="'+f1(A.y)+'" r="'+f1(rA)+'" fill="'+fill+'"/><circle cx="'+f1(B.x)+'" cy="'+f1(B.y)+'" r="'+f1(rB)+'" fill="'+fill+'"/>';
+  }
+  function smoothClosed(pts){
+    const n = pts.length; let d = 'M'+f1(pts[0].x)+' '+f1(pts[0].y);
+    for(let i=0;i<n;i++){ const p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n];
+      const c1 = add(p1, mul(sub(p2,p0),1/6)), c2 = sub(p2, mul(sub(p3,p1),1/6));
+      d += 'C'+f1(c1.x)+' '+f1(c1.y)+' '+f1(c2.x)+' '+f1(c2.y)+' '+f1(p2.x)+' '+f1(p2.y); }
+    return d+'Z';
+  }
+  function torso(spine, widths, fill){
+    const L=[], Rr=[];
+    for(let i=0;i<spine.length;i++){ const a = spine[Math.max(0,i-1)], b = spine[Math.min(spine.length-1,i+1)];
+      const d = nrm(sub(b,a)), n = V(-d.y, d.x); L.push(add(spine[i], mul(n,widths[i]))); Rr.push(sub(spine[i], mul(n,widths[i]))); }
+    return '<path d="'+smoothClosed(L.concat(Rr.reverse()))+'" fill="'+fill+'"/>';
+  }
+  function ik(P, T, l1, l2, pick){
+    let d = sub(T,P), dist = len(d); const max = l1+l2-0.5, min = Math.abs(l1-l2)+1;
+    if(dist > max){ d = mul(nrm(d), max); dist = max; } if(dist < min){ d = mul(nrm(d), min); dist = min; }
+    const a0 = Math.atan2(d.y,d.x), a = Math.acos(Math.min(1, Math.max(-1, (l1*l1+dist*dist-l2*l2)/(2*l1*dist))));
+    const e1 = add(P, V(Math.cos(a0+a)*l1, Math.sin(a0+a)*l1)), e2 = add(P, V(Math.cos(a0-a)*l1, Math.sin(a0-a)*l1));
+    const E = pick==="up" ? (e1.y<e2.y?e1:e2) : pick==="down" ? (e1.y>e2.y?e1:e2) : pick==="left" ? (e1.x<e2.x?e1:e2) : (e1.x>e2.x?e1:e2);
+    return {E, W: add(P,d)};
+  }
+  function headProfile(C, f, mirror){
+    const u = mirror ? V(-f.y, f.x) : V(f.y, -f.x);
+    let s = '<circle cx="'+f1(C.x-f.x*1.6)+'" cy="'+f1(C.y-f.y*1.6)+'" r="11.6" fill="var(--hair)"/>';
+    const bun = add(C, add(mul(f,-11), mul(u,3)));
+    s += '<circle cx="'+f1(bun.x)+'" cy="'+f1(bun.y)+'" r="4.6" fill="var(--hair)"/>';
+    s += '<circle cx="'+f1(C.x+f.x*1.4)+'" cy="'+f1(C.y+f.y*1.4)+'" r="10.4" fill="var(--skin)"/>';
+    const top = add(C, add(mul(u,6.5), mul(f,-1)));
+    s += '<circle cx="'+f1(top.x)+'" cy="'+f1(top.y)+'" r="6.2" fill="var(--hair)"/>';
+    const nose = add(C, add(mul(f,10.6), mul(u,-0.5)));
+    s += '<circle cx="'+f1(nose.x)+'" cy="'+f1(nose.y)+'" r="2.4" fill="var(--skin)"/>';
+    const eye = add(C, add(mul(f,6.6), mul(u,2.2)));
+    s += '<circle cx="'+f1(eye.x)+'" cy="'+f1(eye.y)+'" r="1.25" fill="var(--hair)"/>';
+    const ear = add(C, mul(f,-1.5));
+    s += '<ellipse cx="'+f1(ear.x)+'" cy="'+f1(ear.y)+'" rx="2.4" ry="3" fill="var(--skin2)"/>';
+    return s;
+  }
+  function headFront(C, u){ // u = direction from neck to top of head
+    const e = V(-u.y, u.x);
+    let s = '<circle cx="'+f1(C.x)+'" cy="'+f1(C.y)+'" r="11.4" fill="var(--hair)"/>';
+    const fc = sub(C, mul(u,2.4));
+    s += '<circle cx="'+f1(fc.x)+'" cy="'+f1(fc.y)+'" r="9.9" fill="var(--skin)"/>';
+    [1,-1].forEach(k => { const p = add(fc, add(mul(e,3.6*k), mul(u,1))); s += '<circle cx="'+f1(p.x)+'" cy="'+f1(p.y)+'" r="1.2" fill="var(--hair)"/>'; });
+    const m = sub(fc, mul(u,4.2)); s += '<circle cx="'+f1(m.x)+'" cy="'+f1(m.y)+'" r="1" fill="var(--skin2)"/>';
+    return s;
+  }
+  // p: {H, t1, t2, t3, face, head:'prone'|'supine'|'front', na, fa (arms: {ref,dx,dy,pick,hand}), nl, fl (legs: {th,sh,ft}), flo:{x,y}}
+  function figure(p){
+    const H = p.H, d1 = dir(p.t1), d2 = dir(p.t2), dn = dir(p.t3);
+    const L = add(H, mul(d1,32)), M = add(L, mul(d2,26)), S = add(M, mul(d2,24));
+    const N = add(S, mul(dn,9)), C = add(S, mul(dn,19));
+    const leg = (l, off) => { const h = add(H, off||V(0,0)); const K = add(h, mul(dir(l.th),58)), A = add(K, mul(dir(l.sh),54)), T = add(A, mul(dir(l.ft),17)); return {h,K,A,T}; };
+    const NL = leg(p.nl), FL = leg(p.fl, p.flo);
+    const refPt = (ref) => ref==="S" ? S : ref==="H" ? H : ref==="C" ? C : ref==="NK" ? NL.K : ref==="FK" ? FL.K : V(0,0);
+    const arm = (a, sh) => { const r = ik(sh, add(refPt(a.ref), V(a.dx,a.dy)), 34, 31, a.pick); return {sh, E:r.E, W:r.W, Hd:add(r.W, mul(dir(a.hand),10))}; };
+    const FA = arm(p.fa, add(S, V(1,-2))), NA = arm(p.na, S);
+    let s = '';
+    s += capsule(FL.h,FL.K,11,7.5,'var(--pants2)')+capsule(FL.K,FL.A,7.5,4.8,'var(--pants2)')+capsule(FL.A,FL.T,4.4,3.2,'var(--sock)');
+    s += capsule(FA.sh,FA.E,6,4.8,'var(--shirt2)')+capsule(FA.E,FA.W,4.8,3.8,'var(--shirt2)')+capsule(FA.W,FA.Hd,3.4,3,'var(--skin2)');
+    s += capsule(NL.h,NL.K,11.5,7.5,'var(--pants)')+capsule(NL.K,NL.A,7.5,4.8,'var(--pants)')+capsule(NL.A,NL.T,4.6,3.4,'var(--sock)');
+    const spine = [add(H,mul(d1,-9)), H, add(H,mul(d1,16)), L, M, S, add(S,mul(d2,6))];
+    s += torso(spine, [8, 13.5, 12.5, 11.5, 14, 13, 9], 'var(--shirt)');
+    const n1 = V(-d1.y, d1.x);
+    s += capsule(add(H, add(mul(n1,12), mul(d1,-2))), add(H, add(mul(n1,-12), mul(d1,-2))), 1.4, 1.4, 'var(--pants)');
+    s += capsule(S, N, 6, 5.5, 'var(--skin)');
+    s += p.head==="front" ? headFront(C, dn) : headProfile(C, dir(p.face), p.head==="prone");
+    s += capsule(NA.sh,NA.E,6.2,5,'var(--shirt)')+capsule(NA.E,NA.W,5,4,'var(--shirt)')+capsule(NA.W,NA.Hd,3.6,3.1,'var(--skin)');
+    return s;
+  }
+  function mix(a,b,t){
+    if(typeof a === "number") return a + (b-a)*t;
+    if(a && typeof a === "object"){ const o = {}; for(const k in a) o[k] = mix(a[k], b[k], t); return o; }
+    return t < .5 ? a : b;
+  }
+  const ease = t => t<0?0:t>1?1:t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const DEF = '<defs><marker id="kah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>';
+  function svg(vb, pose){
+    return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+DEF+
+      '<rect x="0" y="129" width="350" height="9" rx="4.5" fill="var(--mat)"/>'+figure(pose)+'</svg>';
+  }
+
+  // ---------- poses ----------
+  const legsFlat = {nl:{th:1,sh:1.5,ft:22}, fl:{th:-0.5,sh:1,ft:24}, flo:{x:0,y:-2}};
+  const P = {};
+  const base = (o) => Object.assign({H:{x:196,y:116}, t1:180, t2:180, t3:180, face:90, head:"prone",
+    na:{ref:"S",dx:0,dy:0,pick:"up",hand:180}, fa:{ref:"S",dx:0,dy:0,pick:"up",hand:180}}, clone(legsFlat), o);
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  // prone: arms overhead
+  P.p1_rest = base({t3:182, face:96, na:{ref:"S",dx:-64,dy:7,pick:"up",hand:182}, fa:{ref:"S",dx:-62,dy:5,pick:"up",hand:182}});
+  P.p1_up   = base({t3:186, face:82, na:{ref:"S",dx:-62,dy:-16,pick:"up",hand:192}, fa:{ref:"S",dx:-60,dy:-18,pick:"up",hand:192}});
+  P.p1a_pull= base({t3:186, face:82, na:{ref:"S",dx:-12,dy:-14,pick:"down",hand:205}, fa:{ref:"S",dx:-10,dy:-16,pick:"down",hand:205}});
+  // prone: hands clasped behind back
+  P.p2_rest = base({t3:181, face:78, na:{ref:"H",dx:-16,dy:-13,pick:"up",hand:5}, fa:{ref:"H",dx:-14,dy:-15,pick:"up",hand:5}});
+  P.p2_up   = base({t1:194, t2:212, t3:220, face:14, na:{ref:"H",dx:-14,dy:-14,pick:"up",hand:5}, fa:{ref:"H",dx:-12,dy:-16,pick:"up",hand:5}});
+  // side lying (frontal view)
+  const side = (o) => Object.assign({H:{x:196,y:114}, t1:180, t2:180, t3:196, face:180, head:"front",
+    na:{ref:"S",dx:-26,dy:12,pick:"up",hand:180}, fa:{ref:"S",dx:-60,dy:9,pick:"up",hand:182},
+    nl:{th:0,sh:0,ft:0}, fl:{th:0,sh:0,ft:0}, flo:{x:0,y:3}}, o);
+  P.s3_rest = side({});
+  P.s3_up   = side({nl:{th:-15,sh:-15,ft:-15}, fl:{th:-15,sh:-15,ft:-15}, flo:{x:0,y:3}});
+  P.s3a_rest= side({H:{x:196,y:114}, t1:198.5, t2:198.5, t3:200, fa:{ref:"S",dx:-30,dy:36,pick:"right",hand:180}, na:{ref:"H",dx:-8,dy:-16,pick:"up",hand:10},
+    nl:{th:12,sh:196,ft:196}, fl:{th:12,sh:196,ft:196}, flo:{x:2,y:2}});
+  P.s3a_up  = side({H:{x:196,y:96}, t1:185.7, t2:185.7, t3:188, fa:{ref:"S",dx:-30,dy:36,pick:"right",hand:180}, na:{ref:"H",dx:-8,dy:-16,pick:"up",hand:10},
+    nl:{th:28,sh:200,ft:200}, fl:{th:28,sh:200,ft:200}, flo:{x:2,y:2}});
+  // supine (face up)
+  const sup = (o) => Object.assign({H:{x:196,y:114}, t1:180, t2:180, t3:180, face:270, head:"supine",
+    na:{ref:"C",dx:2,dy:9,pick:"up",hand:180}, fa:{ref:"C",dx:4,dy:8,pick:"up",hand:180},
+    nl:{th:-50,sh:78,ft:2}, fl:{th:-52,sh:76,ft:2}, flo:{x:2,y:-2}}, o);
+  P.u4_rest = sup({});
+  P.u4_up   = sup({t1:184, t2:208, t3:224, face:302});
+  const hands5 = {na:{ref:"H",dx:-12,dy:10,pick:"up",hand:0}, fa:{ref:"H",dx:-10,dy:8,pick:"up",hand:0}};
+  P.u5_rest = sup(Object.assign({}, clone(hands5)));
+  P.u5_90   = sup(Object.assign({nl:{th:-90,sh:0,ft:-75}, fl:{th:-88,sh:2,ft:-75}}, clone(hands5)));
+  P.u5_near = sup(Object.assign({nl:{th:3,sh:2,ft:-60}, fl:{th:-88,sh:2,ft:-75}}, clone(hands5)));
+  P.u5_far  = sup(Object.assign({nl:{th:-90,sh:0,ft:-75}, fl:{th:3,sh:2,ft:-60}}, clone(hands5)));
+  P.ur_rest = sup({nl:{th:-95,sh:-95,ft:-20}, fl:{th:0.5,sh:1,ft:-70}, flo:{x:0,y:2},
+    na:{ref:"NK",dx:4,dy:14,pick:"left",hand:0}, fa:{ref:"NK",dx:6,dy:16,pick:"left",hand:0}});
+  P.ur_pull = sup({nl:{th:-112,sh:-113,ft:-35}, fl:{th:0.5,sh:1,ft:-70}, flo:{x:0,y:2},
+    na:{ref:"NK",dx:6,dy:12,pick:"left",hand:0}, fa:{ref:"NK",dx:8,dy:14,pick:"left",hand:0}});
+  const VB = {prone:"14 34 322 106", side:"14 34 322 106", supine:"14 22 322 118", stretch:"14 -14 322 154"};
+  return {P, VB, svg, mix, ease};
+})();
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  const todayKey = () => { const d = new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+  const nowHM = () => { const d = new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); };
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  // ---------- exercises (from the therapist's sheet) ----------
+  const POPEK = "Popek noter, medenično dno stisnjeno.";
+  const EX = [
+    {vb:"prone", start:"p1_rest", demo:[[0,"p1_rest"],[1,"p1_rest"],[3,"p1_up"],[5,"p1_up"],[7,"p1_rest"],[8,"p1_rest"]], id:"1", grp:"Leže na trebuhu", title:"Roki nad glavo, dvig proti stropu",
+     text:"Ležiš na trebuhu, roki iztegnjeni nad glavo. Dvigaj eno ali obe roki hkrati proti stropu, zadrži 2 sekundi.",
+     why:"ramenski sklep, zadnje in stranske hrbtne mišice",
+     rep:[["Dvigni roki","Proti stropu, glava ostane mirna.",2,"p1_up"],["Zadrži","2 sekundi.",2,"p1_up",.3],["Spusti","Počasi nazaj na podlago.",2,"p1_rest"]]},
+    {vb:"prone", start:"p1_rest", demo:[[0,"p1_rest"],[1,"p1_rest"],[3,"p1_up"],[5,"p1a_pull"],[7,"p1_rest"],[8,"p1_rest"]], id:"1a", grp:"Leže na trebuhu", title:"Dvig rok, komolca k telesu", hand:true,
+     text:"Dvigni roke, skrči komolca do telesa, nato stegni nazaj v začetni položaj.",
+     rep:[["Dvigni roke","Roke nad glavo dvigni od podlage.",2,"p1_up"],["Komolca k telesu","Skrči komolca ob telo, lopatici skupaj.",2,"p1a_pull"],["Stegni","Nazaj v začetni položaj.",2,"p1_rest"]]},
+    {vb:"prone", start:"p2_rest", demo:[[0,"p2_rest"],[1,"p2_rest"],[3,"p2_up"],[5,"p2_up"],[7.5,"p2_rest"],[8.5,"p2_rest"]], id:"2", grp:"Leže na trebuhu", title:"Roke na hrbtu, dvig trupa",
+     text:"Primi se za zapestje na hrbtu. Popek noter, stisni zadnjico, dvigaj trup. Ko se vračaš, ustavi brado tik nad tlemi.",
+     why:"obhrbtenične mišice",
+     rep:[["Dvigni trup","Zadnjica stisnjena, roke za hrbtom.",2,"p2_up"],["Zadrži","Kratko zgoraj.",1.5,"p2_up",.3],["Spusti","Brada se ustavi tik nad tlemi.",2.5,"p2_rest"]]},
+    {vb:"side", start:"s3_rest", demo:[[0,"s3_rest"],[1,"s3_rest"],[3,"s3_up"],[5,"s3_up"],[7,"s3_rest"],[8,"s3_rest"]], id:"3", grp:"Leže na boku", title:"Dvig obeh nog na boku", sides:true,
+     text:"Spodnja roka pod glavo, zgornja spredaj na podlagi. Glava in noge v liniji hrbtenice. Dvigaj obe nogi hkrati, zadrži 2 sekundi. Ponovi na drugem boku.",
+     why:"stranske hrbtenične mišice",
+     rep:[["Dvigni nogi","Obe hkrati, telo v liniji.",2,"s3_up"],["Zadrži","2 sekundi.",2,"s3_up",.3],["Spusti","Počasi nazaj.",2,"s3_rest"]]},
+    {vb:"side", start:"s3a_rest", demo:[[0,"s3a_rest"],[1,"s3a_rest"],[3,"s3a_up"],[5,"s3a_up"],[7,"s3a_rest"],[8,"s3a_rest"]], id:"3a", grp:"Leže na boku", title:"Dvig medenice na podlakti", sides:true, hand:true,
+     text:"Obe nogi pokrčeni, opri se na spodnjo podlaket in dvigaj medenico.",
+     rep:[["Dvigni medenico","Opora na podlakti in kolenih, telo v liniji.",2,"s3a_up"],["Zadrži","Kratko zgoraj.",2,"s3a_up",.3],["Spusti","Počasi nazaj.",2,"s3a_rest"]]},
+    {vb:"supine", start:"u4_rest", demo:[[0,"u4_rest"],[1,"u4_rest"],[3,"u4_up"],[4,"u4_up"],[6.5,"u4_rest"],[7.5,"u4_rest"]], id:"4", grp:"Leže na hrbtu", title:"Dvig trupa do lopatic",
+     text:"Roki za vratom, nogi pokrčeni ali stegnjeni. Dvigni trup do spodnjega roba lopatic (komolca se ne približata, brada ne gre na prsnico), nato se spusti in pritisni komolce v podlago.",
+     why:"trebušne mišice",
+     rep:[["Dvigni trup","Do spodnjega roba lopatic. Komolca narazen, brada stran od prsnice.",2,"u4_up"],["Spusti","Nazaj in pritisni komolce v podlago.",2.5,"u4_rest"]]},
+    {vb:"supine", start:"u5_90", demo:[[0,"u5_90"],[1,"u5_90"],[3,"u5_near"],[5,"u5_90"],[7,"u5_far"],[9,"u5_90"]], id:"5", grp:"Leže na hrbtu", title:"Izmenično pokrči in stegni nogo",
+     text:"Nogi pokrčeni, dlani pod zadnjico (na vsako stran križnice ena). Dvigni pokrčeni nogi na 90° v kolku in kolenih. Nato stegni eno nogo in se rahlo dotakni tal. Izmenično pokrči in stegni nogo.",
+     setup:["Nogi na 90°","Dlani pod zadnjico, dvigni pokrčeni nogi: 90° v kolku in kolenih.",4,"u5_90"],
+     rep:[["Stegni desno","Rahlo se dotakni tal s peto.",2,"u5_near"],["Pokrči","Nazaj na 90°.",2,"u5_90"],["Stegni levo","Rahlo se dotakni tal s peto.",2,"u5_far"],["Pokrči","Nazaj na 90°.",2,"u5_90"]]},
+    {vb:"stretch", start:"ur_rest", demo:[[0,"ur_rest"],[1,"ur_rest"],[3,"ur_pull"],[6,"ur_pull"],[7.5,"ur_rest"],[8.5,"ur_rest"]], id:"R", grp:"Leže na hrbtu", title:"Raztezanje desne noge", hand:true, stretch:true,
+     text:"Dvigni desno nogo, primi jo za stegno in pritegni k sebi. 3× po 10 sekund.",
+     why:"raztezanje zadnje strani stegna"}
+  ];
+  const GROUPS = ["Leže na trebuhu","Leže na boku","Leže na hrbtu"];
+
+  // ---------- state & persistence ----------
+  const LS = "krepitev-hrbta-v1", LSR = "krepitev-hrbta-reps";
+  let days = {}, col = null, reps = 10;
+  try{ const r = Number(localStorage.getItem(LSR)); if(r===15) reps = 15; }catch(e){}
+  try{ const raw = localStorage.getItem(LS); if(raw) days = JSON.parse(raw) || {}; }catch(e){}
+  function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify(days)); }catch(e){} }
+  function day(k){ if(!days[k] || !Array.isArray(days[k].sessions)) days[k] = {sessions:[]}; return days[k]; }
+  function setSync(t){ $("syncState").textContent = t; }
+  async function persist(k){
+    saveLocal();
+    if(col){ try{ await col.doc(k).set(clone(days[k])); setSync("Shranjeno v tvoj račun"); }catch(e){ setSync("Shranjeno v tej napravi"); } }
+    else setSync("Shranjeno v tej napravi");
+  }
+  async function connect(){
+    setSync("Shranjeno v tej napravi");
+    try{
+      if(!window.claude || !window.claude.use) return;
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      if(!db || !user) return;
+      const uid = await user.id(); if(!uid) return;
+      col = db.collection("data/users/"+uid);
+      let first = true;
+      col.onSnapshot(snap => {
+        const remote = {};
+        snap.docs.forEach(d => { const v = d.data(); if(v && Array.isArray(v.sessions)) remote[d.id] = clone(v); });
+        if(first){ first = false; Object.keys(days).forEach(k => { if(!remote[k] && days[k].sessions.length){ remote[k] = days[k]; col.doc(k).set(clone(days[k])).catch(()=>{}); } }); }
+        days = remote; saveLocal(); render(); setSync("Shranjeno v tvoj račun");
+      }, () => setSync("Povezava z računom je prekinjena, shranjujem v tej napravi"));
+    }catch(e){}
+  }
+
+  // ---------- program builder ----------
+  function exPhases(ex){
+    const p = [];
+    const nm = ex.title;
+    if(ex.stretch){
+      p.push({ex, pose:"ur_rest", tr:1.5, name:"Pripravi se", sub:"Leži na hrbtu, dvigni desno nogo in jo primi za stegno.", dur:5, step:"Raztezanje"});
+      for(let i=1;i<=3;i++){
+        p.push({ex, pose:"ur_pull", tr:2, name:"Pritegni k sebi", sub:"Enakomerno, brez sunkov. Vlečenje za kolenom je v redu, zbadanje po nogi ne.", dur:10, step:"Raztezanje", rep:i+"/3"});
+        if(i<3) p.push({ex, pose:"ur_rest", tr:1.5, name:"Sprosti", sub:"Nogo malo spusti in sprosti.", dur:5, step:"Raztezanje", rep:i+"/3"});
+      }
+      return p;
+    }
+    const sides = ex.sides ? ["levem boku","desnem boku"] : [null];
+    sides.forEach((side, si) => {
+      p.push({ex, pose: ex.id==="5" ? "u5_rest" : ex.start, tr:1, name: side ? "Leži na "+side : "Pripravi se", sub: POPEK + (side ? "" : " Zavzemi začetni položaj."), dur: si ? 6 : 5, step: side ? "Na "+side : ""});
+      if(ex.setup) p.push({ex, pose:ex.setup[3], tr:0, name:ex.setup[0], sub:ex.setup[1], dur:ex.setup[2], step:""});
+      for(let r=1;r<=reps;r++){
+        ex.rep.forEach(([n,s,d,po,tr]) => p.push({ex, pose:po, tr: tr==null ? 0 : tr, name:n, sub:s, dur:d, step: side ? "Na "+side : "", rep:r+"/"+reps}));
+      }
+    });
+    return p;
+  }
+  function programPhases(list){
+    let p = [];
+    list.forEach((ex, i) => {
+      if(i>0) p.push({ex, pose: ex.id==="5" ? "u5_rest" : ex.start, tr:0.01, name:"Odmor", sub:"Naslednja vaja: "+ex.title+".", dur:12, step:"", rest:true});
+      p = p.concat(exPhases(ex));
+    });
+    return p;
+  }
+  function est(){ return Math.round(programPhases(EX).reduce((a,b)=>a+b.dur,0)/60); }
+
+  // ---------- render ----------
+  const fmtDay = k => { const [y,m,d] = k.split("-").map(Number); const dt = new Date(y,m-1,d);
+    return ["ned","pon","tor","sre","čet","pet","sob"][dt.getDay()]+" "+d+". "+m+"."; };
+  function renderList(){
+    const t = days[todayKey()] ? days[todayKey()].sessions : [];
+    const doneIds = new Set(); t.forEach(s => (s.ex||[]).forEach(id => doneIds.add(id)));
+    let h = '<h2 id="hEx">Vaje</h2>';
+    GROUPS.forEach(g => {
+      h += '<div class="eyebrow">'+g+'</div>';
+      EX.filter(e => e.grp===g).forEach(e => {
+        const meta = e.stretch ? "3× po 10 s" : (e.sides ? reps+"× na vsak bok" : (e.id==="5" ? reps+"× vsaka noga" : reps+"×"));
+        h += '<div class="ex'+(doneIds.has(e.id)?' done':'')+'"><div class="num">'+(e.id==="R"?"↔":e.id)+'</div><div>'+
+          '<h3>'+e.title+'</h3><div class="fig" data-ex="'+e.id+'"></div><p class="muted">'+e.text+'</p>'+
+          (e.hand ? '<p class="hand">dopisala Barbara</p>' : '')+
+          '<div class="meta2">'+meta+(e.why ? ' · '+e.why : '')+'</div>'+
+          '<div class="btns"><button class="small" data-go="'+e.id+'">Začni to vajo</button></div></div></div>';
+      });
+    });
+    $("exList").innerHTML = h;
+    if(typeof drawCards === "function") try{ drawCards(performance.now()); }catch(e){}
+  }
+  function render(){
+    const k = todayKey(); const t = days[k] ? days[k].sessions : [];
+    const full = t.some(s => s.full);
+    $("todayPill").textContent = full ? "opravljeno" : (t.length ? "delno" : "še ni opravljeno");
+    $("todayPill").className = "pill" + (full ? "" : " todo");
+    $("todayInfo").textContent = t.length ? "Danes ob " + t.map(s => s.t + (s.full ? " (celoten program)" : " ("+s.ex.length+" vaj)")).join(", ") + "." : "Celoten program enkrat na dan, ob katerikoli uri.";
+    $("r10").setAttribute("aria-pressed", reps===10); $("r15").setAttribute("aria-pressed", reps===15);
+    $("estMin").textContent = est();
+    renderList();
+    const keys = Object.keys(days).filter(k => days[k].sessions && days[k].sessions.length).sort().reverse().slice(0,21);
+    $("histEmpty").hidden = keys.length>0;
+    $("histBody").innerHTML = keys.map(k => days[k].sessions.map((s,i) =>
+      '<tr><td>'+(i===0 ? fmtDay(k) : '')+'</td><td>'+s.t+'</td><td>'+s.reps+'×</td><td>'+(s.full ? 'vse' : s.ex.join(", "))+'</td></tr>').join("")).join("");
+  }
+
+  // ---------- sound / wake ----------
+  let ac = null, wake = null, vid = null;
+  function beep(f, ms){ try{ if(!ac) return; const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.25, ac.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime+ms/1000);
+    o.start(); o.stop(ac.currentTime+ms/1000+.05); }catch(e){} }
+  function awake(on){
+    try{ if(!vid){ vid = document.createElement("video"); vid.muted = true; vid.playsInline = true; vid.loop = true;
+        vid.setAttribute("muted",""); vid.setAttribute("playsinline",""); vid.setAttribute("aria-hidden","true");
+        vid.style.cssText = "position:fixed;width:1px;height:1px;opacity:.01;left:0;bottom:0;pointer-events:none";
+        vid.src = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMrbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlV0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHNbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABeG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAThzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAK/+EAFmdCwArZHsBEAAADAAQAAAMACDxImSABAAVoy4PLIAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAApAAAAKQAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAAChgAAAAoAAAAUc3RjbwAAAAAAAAABAAADWwAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAAKYbWRhdAAAAnAGBf//bNxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxMTEgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAOZYiEBb///w9FAAFPf4AAAAAGQZo4CvqA"; document.body.appendChild(vid); }
+      if(on){ const p = vid.play(); p && p.catch && p.catch(()=>{}); } else vid.pause(); }catch(e){}
+    if(on){ try{ navigator.wakeLock.request("screen").then(w => { wake = w; }, () => {}); }catch(e){} }
+    else { try{ wake && wake.release(); }catch(e){} wake = null; }
+  }
+
+  // ---------- runner ----------
+  const C = 326.7; let run = null;
+  function start(list, full){
+    try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); }catch(e){ ac = null; }
+    const phases = programPhases(list);
+    run = {phases, i:0, left:phases[0].dur, paused:false, last:performance.now(), full, list, done:new Set(), skipped:new Set()};
+    run.total = phases.reduce((a,b)=>a+b.dur,0); run.elapsedBefore = 0;
+    $("run").hidden = false; document.body.style.overflow = "hidden"; $("bPause").textContent = "Pavza";
+    awake(true); show(); beep(660,150);
+    run.timer = setInterval(tick, 100); run.raf = requestAnimationFrame(figLoop);
+  }
+  function show(){
+    const p = run.phases[run.i];
+    const idx = run.list.indexOf(p.ex);
+    $("runPos").textContent = p.rest ? "Odmor" : "Vaja "+(idx+1)+"/"+run.list.length;
+    $("runEx").textContent = p.rest ? "" : p.ex.title;
+    $("runPhase").textContent = p.name; $("runSub").textContent = p.sub;
+    $("runStep").textContent = p.step || ""; $("runRep").textContent = p.rep ? "ponovitev "+p.rep : "";
+    run.from = (run.cur && run.curVb === p.ex.vb && !p.rest) ? run.cur : RIG.P[p.pose]; run.curVb = p.ex.vb;
+    drawFig(); paint();
+  }
+  function drawFig(){
+    if(!run) return; const p = run.phases[run.i]; if(!p || !p.pose) return;
+    const el = p.dur - Math.max(0, run.left), tr = p.tr ? p.tr : p.dur;
+    const k = reduceMotion ? 1 : RIG.ease(Math.min(1, el/tr));
+    run.cur = RIG.mix(run.from || RIG.P[p.pose], RIG.P[p.pose], k);
+    $("runFig").innerHTML = RIG.svg(RIG.VB[p.ex.vb], run.cur);
+  }
+  function figLoop(){ if(!run) return; if(!run.paused) drawFig(); run.raf = requestAnimationFrame(figLoop); }
+  function paint(){
+    const p = run.phases[run.i]; const s = Math.max(0, run.left);
+    $("runTime").textContent = Math.ceil(s);
+    $("ringArc").setAttribute("stroke-dashoffset", String(C*(1 - s/p.dur)));
+    const el = run.elapsedBefore + (p.dur - s); $("progBar").style.width = Math.min(100, el/run.total*100)+"%";
+  }
+  function tick(){ const now = performance.now(), dt = (now-run.last)/1000; run.last = now; if(run.paused) return;
+    run.left -= dt; if(run.left <= 0) next(); else paint(); }
+  function next(){
+    const cur = run.phases[run.i]; run.elapsedBefore += cur.dur;
+    const nxt = run.phases[run.i+1];
+    if(!cur.rest && (!nxt || nxt.ex !== cur.ex)) run.done.add(cur.ex.id);
+    run.i++;
+    if(run.i >= run.phases.length){ finish(); return; }
+    run.left = run.phases[run.i].dur; run.last = performance.now();
+    const n = run.phases[run.i].name;
+    beep(/^(Dvigni|Stegni|Pritegni|Komolca)/.test(n) ? 880 : n==="Zadrži" ? 740 : 560, 140);
+    try{ navigator.vibrate && navigator.vibrate(50); }catch(e){}
+    show();
+  }
+  function skipEx(){
+    if(!run) return; const ex = run.phases[run.i].ex; run.skipped.add(ex.id);
+    while(run.i < run.phases.length && (run.phases[run.i].ex === ex || run.phases[run.i].rest)){
+      run.elapsedBefore += run.phases[run.i].dur; run.i++;
+      if(run.i < run.phases.length && run.phases[run.i].rest && run.phases[run.i].ex !== ex) break;
+    }
+    if(run.i >= run.phases.length){ finish(); return; }
+    run.left = run.phases[run.i].dur; run.last = performance.now(); show();
+  }
+  function stop(){ if(run){ clearInterval(run.timer); cancelAnimationFrame(run.raf); } run = null; awake(false); $("run").hidden = true; document.body.style.overflow = ""; }
+  function finish(){
+    clearInterval(run.timer); cancelAnimationFrame(run.raf); beep(988,250); setTimeout(()=>beep(1318,300),260);
+    log([...run.done], run.full && run.skipped.size===0);
+    stop();
+  }
+  function log(ids, full){
+    if(!ids.length) return;
+    const k = todayKey(); day(k).sessions.push({t:nowHM(), reps, full, ex:ids}); persist(k); render();
+  }
+
+  $("bPause").addEventListener("click", () => { if(!run) return; run.paused = !run.paused; run.last = performance.now();
+    $("bPause").textContent = run.paused ? "Nadaljuj" : "Pavza"; });
+  $("bSkip").addEventListener("click", () => { if(run) next(); });
+  $("bSkipEx").addEventListener("click", skipEx);
+  $("bStop").addEventListener("click", () => { if(run && run.done.size){ log([...run.done], false); } stop(); });
+  document.addEventListener("visibilitychange", () => { if(run && document.visibilityState==="visible") awake(true); });
+  $("goAll").addEventListener("click", () => start(EX.slice(), true));
+  $("markAll").addEventListener("click", () => log(EX.map(e=>e.id), true));
+  $("exList").addEventListener("click", e => { const b = e.target.closest("button[data-go]"); if(!b) return;
+    start([EX.find(x => x.id===b.dataset.go)], false); });
+  function setReps(n){ reps = n; try{ localStorage.setItem(LSR, String(n)); }catch(e){} render(); }
+  $("r10").addEventListener("click", () => setReps(10));
+  $("r15").addEventListener("click", () => setReps(15));
+
+  // ---------- card animations ----------
+  const reduceMotion = (() => { try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
+  function demoPose(ex, t){
+    const k = ex.demo; for(let i=0;i<k.length-1;i++){ if(t >= k[i][0] && t <= k[i+1][0]){ const span = k[i+1][0]-k[i][0];
+      return RIG.mix(RIG.P[k[i][1]], RIG.P[k[i+1][1]], span ? RIG.ease((t-k[i][0])/span) : 1); } }
+    return RIG.P[k[k.length-1][1]];
+  }
+  function drawCards(now){
+    document.querySelectorAll(".fig[data-ex]").forEach(el => { const ex = EX.find(x => x.id === el.dataset.ex); if(!ex) return;
+      const total = ex.demo[ex.demo.length-1][0]; const t = reduceMotion ? ex.demo[2][0] : (now/1000) % total;
+      el.innerHTML = RIG.svg(RIG.VB[ex.vb], demoPose(ex, t)); });
+  }
+  let lastCard = 0;
+  function cardLoop(now){ if(!run && document.visibilityState === "visible" && now - lastCard > 40){ drawCards(now); lastCard = now; } requestAnimationFrame(cardLoop); }
+
+  render(); connect();
+  drawCards(performance.now()); if(!reduceMotion) requestAnimationFrame(cardLoop);
+})();
+</script>
+
+</body></html>

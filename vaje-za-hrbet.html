@@ -1,0 +1,672 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vaje za hrbet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<style>
+/* Layout: one phone-first column; the active exercise takes over the screen with a big ring timer. Accent = ballpoint ink blue of the therapist's handwritten plan. */
+:root{
+  --bg:#f3f6fa; --card:#ffffff; --fg:#17202e; --muted:#5b6678; --line:#dfe5ee;
+  --ink:#1d4ea8; --ink-soft:#e4ecfa; --fig:#2b3a52; --fig2:#4a5f80; --mat:#cfd8e6; --skin:#e6b896; --skin2:#cf9f7d; --hair:#3e2b22; --shirt:#4f74a8; --shirt2:#3d5e8c; --pants:#59606c; --pants2:#474d58; --sock:#2c3038; --good:#1f8a5b; --good-soft:#e1f3ea; --warn:#b4541a; --warn-soft:#fbeadf; --bad:#c0322b;
+  --ff-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --ff-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1520; --card:#18202d; --fg:#e8edf5; --muted:#9aa6b8; --line:#2a3445;
+  --ink:#7ea6f2; --ink-soft:#1d2a44; --fig:#c9d6ea; --fig2:#9fb2cf; --mat:#33405a; --shirt:#5b82b8; --shirt2:#47699a; --pants:#6b7380; --pants2:#575e6a; --sock:#3a3f49; --good:#5cc597; --good-soft:#163227; --warn:#f0a06a; --warn-soft:#3a2416; --bad:#f07a72; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1520; --card:#18202d; --fg:#e8edf5; --muted:#9aa6b8; --line:#2a3445;
+  --ink:#7ea6f2; --ink-soft:#1d2a44; --fig:#c9d6ea; --fig2:#9fb2cf; --mat:#33405a; --shirt:#5b82b8; --shirt2:#47699a; --pants:#6b7380; --pants2:#575e6a; --sock:#3a3f49; --good:#5cc597; --good-soft:#163227; --warn:#f0a06a; --warn-soft:#3a2416; --bad:#f07a72; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--ff-display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.15rem;font-weight:600}
+.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+header .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.today{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat b{font-family:var(--ff-display);font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{font-size:.8rem;color:var(--muted);line-height:1.3}
+.stat.done{border-color:var(--good);background:var(--good-soft)}
+.dots{display:flex;gap:4px}
+.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);display:block}
+.dots i.on{background:var(--ink)}
+.ex{display:flex;flex-direction:column;gap:12px}
+.exrow{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink-soft);color:var(--ink);font-family:var(--ff-display);font-weight:800;display:grid;place-items:center}
+.exrow > div:not(.num){min-width:0;flex:1}
+.fig{display:block;width:100%;max-width:320px;margin:8px 0 2px}
+.fig.sm{max-width:150px}
+.fig svg,#runFig svg{display:block;width:100%;height:auto}
+#runFig{width:min(86vw,420px)}
+#runFig.sm{width:min(56vw,230px)}
+.fig.sm{max-width:190px}
+.hand{font-style:italic;color:var(--ink);font-size:.92rem;margin:4px 0 0}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px 14px;min-height:44px}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:700}
+button.ghost{background:transparent}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.note{border-radius:var(--r);padding:14px 16px;background:var(--warn-soft);color:var(--fg);border:1px solid transparent}
+.note h2{color:var(--warn);font-size:1rem;margin-bottom:6px}
+.note ul{margin:0;padding-left:18px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:.92rem}
+.hist{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.hist th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+.hist td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:999px;margin:1px 2px 1px 0;font-weight:700}
+.t-up{background:var(--good-soft);color:var(--good)}
+.t-eq{background:var(--ink-soft);color:var(--ink)}
+.t-down{background:var(--warn-soft);color:var(--bad)}
+.sync{font-size:.8rem;color:var(--muted)}
+/* Session overlay */
+#run{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));text-align:center;gap:12px;overflow-y:auto}
+#run .top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#run .phase{font-family:var(--ff-display);font-size:clamp(1.8rem,8vw,2.6rem);font-weight:800;line-height:1.1}
+#run .sub{max-width:420px;color:var(--muted)}
+.ring{position:relative;width:min(70vw,280px);aspect-ratio:1;max-width:100%}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--ff-display);font-weight:800;font-size:clamp(2.6rem,14vw,4.2rem);font-variant-numeric:tabular-nums}
+.ring .t small{display:block;font-family:var(--ff-body);font-weight:400;font-size:.95rem;color:var(--muted)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ctrl button{min-width:110px}
+.feedback{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px}
+.feedback button{text-align:left;padding:14px}
+.feedback button.sel{border-color:var(--ink);background:var(--ink-soft)}
+.painrow{display:flex;align-items:center;gap:10px}
+.painrow input{flex:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Načrt terapije · Fizioterapija Zrnec · 19. 10. 2026</div>
+    <h1>Vaje za hrbet</h1>
+    <div class="meta"><span>McKenzie, vaje v izteg</span><span id="syncState" class="sync">Shranjevanje …</span></div>
+  </header>
+
+  <section aria-labelledby="hToday">
+    <h2 id="hToday" style="margin-bottom:10px">Danes</h2>
+    <div class="today">
+      <div class="stat" id="stSit"><b id="nSit">0</b><span>× vaja med sedenjem (10 ponovitev)</span></div>
+      <div class="stat" id="stProne"><b id="nProne">0</b><span>× 15 min na podlakteh (vsaj 1)</span></div>
+      <div class="stat" id="stSeries"><div class="dots" id="seriesDots"></div><b id="nSeries">0/3</b><span>serije ležanja in dvigov</span></div>
+    </div>
+    <p class="hand" id="planNote" style="margin:8px 0 0"></p>
+    <p class="muted" id="todayTimes" style="margin:8px 0 0;font-size:.9rem;font-variant-numeric:tabular-nums"></p>
+  </section>
+
+  <section class="card ex" aria-labelledby="hEx">
+    <h2 id="hEx">Vaje</h2>
+
+    <div class="exrow">
+      <div class="num">1</div>
+      <div>
+        <h3>Vaja med sedenjem</h3>
+        <div class="fig sm" data-anim="sit" role="img" aria-label="Sedenje: križ potisni naprej, zadrži, nato malo nazaj"></div>
+        <p class="muted" style="margin:4px 0 0">Križ do konca naprej (v usločenje), zadrži 2 dolgi sekundi, nato križ samo malo nazaj.</p>
+        <p class="hand">10× med sedenjem · preventiva: vsaj 1× na dan</p>
+        <div class="btns"><button class="primary" id="goSit">Začni 10 ponovitev</button><button class="ghost" id="addSit">+ opravil</button></div>
+      </div>
+    </div>
+
+    <div class="exrow">
+      <div class="num">2</div>
+      <div>
+        <h3>Ležanje na podlakteh</h3>
+        <div class="fig" data-anim="prone" role="img" aria-label="Ležanje na trebuhu z oporo na podlakteh"></div>
+        <p class="muted" style="margin:4px 0 0">Opri se na podlakti, boki ostanejo na podlagi, križ sproščen.</p>
+        <p class="hand">vsaj 1× na dan 15 min</p>
+        <div class="btns"><button class="primary" id="goProne">Začni 15 min</button><button class="ghost" id="addProne">+ opravil</button></div>
+      </div>
+    </div>
+
+    <div class="exrow">
+      <div class="num">3</div>
+      <div>
+        <h3>Serija: podlakti, nato dvigi</h3>
+        <div class="fig" data-anim="series" role="img" aria-label="Dvig trupa na dlaneh, boki ostanejo na podlagi"></div>
+        <p class="muted" style="margin:4px 0 0">½ min na podlakteh, ½ min na podlagi, izmenično 3×. Nato 10 dvigov na dlaneh: dlani pod rameni, dvigni trup, sprosti mišice, zadrži 2 dolgi sekundi, nazaj na podlago.</p>
+        <p class="hand">9.–11. 11.: 5× na dan · nato preventiva: zjutraj in zvečer</p>
+        <div class="btns"><button class="primary" id="goSeries">Začni serijo · ~5 min</button><button class="ghost" id="addSeries">+ opravil brez časovnika</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="note" aria-labelledby="hRule">
+    <h2 id="hRule">Kako vem, ali vaja pomaga</h2>
+    <div class="legend">
+      <span class="tag t-up">bolje</span><span>Bolečina se umika iz stopala in meč proti stegnu in zadnjici, tudi če se pojavi rahlo v križu. Nadaljuj.</span>
+      <span class="tag t-eq">enako</span><span>Nič se ne spremeni. Nadaljuj in povej Barbari na naslednjem obisku.</span>
+      <span class="tag t-down">slabše</span><span>Bolečina se širi niže po nogi, pojavi se mravljinčenje ali otrplost. Prenehaj in pokliči Barbaro (040 955 678).</span>
+    </div>
+    <p style="margin:10px 0 0;font-size:.92rem"><b>Takoj k zdravniku</b> ob šibkosti noge, otrplosti med nogami ali težavah z uriniranjem ali blatom.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hHist">
+    <h2 id="hHist" style="margin-bottom:8px">Dnevnik</h2>
+    <div style="overflow-x:auto">
+      <table class="hist">
+        <thead><tr><th>Dan</th><th>Sedenje</th><th>15 min</th><th>Serije in odziv</th></tr></thead>
+        <tbody id="histBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" id="histEmpty" style="margin:8px 0 0;font-size:.9rem">Ko opraviš prvo vajo, se tu pokaže vnos za današnji dan.</p>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-weight:700">Prenos dnevnika na drugo napravo</summary>
+      <p class="muted" style="font-size:.9rem;margin:6px 0">Kopiraj dnevnik tukaj in ga prilepi v aplikacijo na drugi napravi ali strežniku. Vnosi se združijo, nič se ne izbriše.</p>
+      <textarea id="xfer" rows="4" style="width:100%;font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:var(--fg)" placeholder="Sem prilepi kopiran dnevnik"></textarea>
+      <div class="btns"><button id="bExport">Kopiraj moj dnevnik</button><button id="bImport">Uvozi prilepljeno</button></div>
+      <p id="xferMsg" class="muted" style="font-size:.9rem;margin:6px 0 0"></p>
+    </details>
+  </section>
+</div>
+
+<div id="run" hidden role="dialog" aria-modal="true" aria-labelledby="runPhase">
+  <div class="top"><span class="eyebrow" id="runTitle"></span><span class="eyebrow" id="runStep"></span></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+    <div id="runFig" hidden aria-hidden="true"></div>
+    <div class="phase" id="runPhase"></div>
+    <div class="sub" id="runSub"></div>
+    <div class="ring" id="ringBox">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+      <div class="t"><div><span id="runTime">0</span><small id="runRep"></small></div></div>
+    </div>
+    <div class="feedback" id="fb" hidden>
+      <div style="font-weight:700">Kako je z bolečino v nogi po seriji?</div>
+      <button data-r="up"><span class="tag t-up">bolje</span> umaknila se je navzgor ali je manjša</button>
+      <button data-r="eq"><span class="tag t-eq">enako</span> brez spremembe</button>
+      <button data-r="down"><span class="tag t-down">slabše</span> razširila se je navzdol ali je močnejša</button>
+      <label class="painrow" for="pain"><span>Bolečina v nogi</span><input type="range" id="pain" min="0" max="10" value="5"><b id="painV">5</b>/10</label>
+    </div>
+  </div>
+  <div class="ctrl" id="ctrl">
+    <button id="bPause">Pavza</button>
+    <button id="bSkip">Naprej</button>
+    <button class="ghost" id="bStop">Prekini</button>
+  </div>
+  <div class="ctrl" id="ctrlFb" hidden>
+    <button class="primary" id="bSave" disabled>Shrani</button>
+    <button class="ghost" id="bSkipFb">Shrani brez odziva</button>
+  </div>
+</div>
+
+<script>
+// Articulated side-view figure for back exercises. Pure functions: pose params -> SVG markup.
+const FIGLIB = (function(){
+  const R = Math.PI/180;
+  const add = (a,b) => ({x:a.x+b.x, y:a.y+b.y});
+  const mul = (a,k) => ({x:a.x*k, y:a.y*k});
+  const sub = (a,b) => ({x:a.x-b.x, y:a.y-b.y});
+  const len = a => Math.hypot(a.x,a.y);
+  const nrm = a => { const l = len(a)||1; return {x:a.x/l, y:a.y/l}; };
+  const lerp = (a,b,t) => a + (b-a)*t;
+  const f1 = n => Math.round(n*10)/10;
+
+  function capsule(A,B,rA,rB,fill){
+    const d = nrm(sub(B,A)), n = {x:-d.y, y:d.x};
+    const p = [add(A,mul(n,rA)), add(B,mul(n,rB)), sub(B,mul(n,rB)), sub(A,mul(n,rA))];
+    return '<polygon points="'+p.map(q=>f1(q.x)+','+f1(q.y)).join(' ')+'" fill="'+fill+'"/>'+
+      '<circle cx="'+f1(A.x)+'" cy="'+f1(A.y)+'" r="'+f1(rA)+'" fill="'+fill+'"/>'+
+      '<circle cx="'+f1(B.x)+'" cy="'+f1(B.y)+'" r="'+f1(rB)+'" fill="'+fill+'"/>';
+  }
+  // Smooth closed path through points (Catmull-Rom -> cubic Bezier)
+  function smoothClosed(pts){
+    const n = pts.length; let d = 'M'+f1(pts[0].x)+' '+f1(pts[0].y);
+    for(let i=0;i<n;i++){
+      const p0=pts[(i-1+n)%n], p1=pts[i], p2=pts[(i+1)%n], p3=pts[(i+2)%n];
+      const c1 = add(p1, mul(sub(p2,p0),1/6)), c2 = sub(p2, mul(sub(p3,p1),1/6));
+      d += 'C'+f1(c1.x)+' '+f1(c1.y)+' '+f1(c2.x)+' '+f1(c2.y)+' '+f1(p2.x)+' '+f1(p2.y);
+    }
+    return d+'Z';
+  }
+  // Torso outline around a spine polyline with a half-width profile
+  function torso(spine, widths, fill){
+    const L=[], Rr=[];
+    for(let i=0;i<spine.length;i++){
+      const a = spine[Math.max(0,i-1)], b = spine[Math.min(spine.length-1,i+1)];
+      const d = nrm(sub(b,a)), n = {x:-d.y, y:d.x};
+      L.push(add(spine[i], mul(n,widths[i]))); Rr.push(sub(spine[i], mul(n,widths[i])));
+    }
+    const pts = L.concat(Rr.reverse());
+    return '<path d="'+smoothClosed(pts)+'" fill="'+fill+'"/>';
+  }
+  function ik(P, T, l1, l2, pick){
+    let d = sub(T,P); let dist = len(d); const max = l1+l2-0.5;
+    if(dist > max){ d = mul(nrm(d), max); dist = max; }
+    const a0 = Math.atan2(d.y,d.x);
+    const c = Math.min(1, Math.max(-1, (l1*l1 + dist*dist - l2*l2)/(2*l1*dist)));
+    const a = Math.acos(c);
+    const e1 = add(P, {x:Math.cos(a0+a)*l1, y:Math.sin(a0+a)*l1});
+    const e2 = add(P, {x:Math.cos(a0-a)*l1, y:Math.sin(a0-a)*l1});
+    const E = pick(e1,e2);
+    const W = add(P, d);
+    return {E, W};
+  }
+  function head(C, f, mirror){
+    const u = mirror ? {x:-f.y, y:f.x} : {x:f.y, y:-f.x};
+    let s = '<circle cx="'+f1(C.x-f.x*1.6)+'" cy="'+f1(C.y-f.y*1.6)+'" r="11.6" fill="var(--hair)"/>';
+    // small bun at the back of the head
+    const bun = add(C, add(mul(f,-11), mul(u,3)));
+    s += '<circle cx="'+f1(bun.x)+'" cy="'+f1(bun.y)+'" r="4.6" fill="var(--hair)"/>';
+    s += '<circle cx="'+f1(C.x+f.x*1.4)+'" cy="'+f1(C.y+f.y*1.4)+'" r="10.4" fill="var(--skin)"/>';
+    // hairline over the top
+    const top = add(C, add(mul(u,6.5), mul(f,-1)));
+    s += '<circle cx="'+f1(top.x)+'" cy="'+f1(top.y)+'" r="6.2" fill="var(--hair)"/>';
+    const nose = add(C, add(mul(f,10.6), mul(u,-0.5)));
+    s += '<circle cx="'+f1(nose.x)+'" cy="'+f1(nose.y)+'" r="2.4" fill="var(--skin)"/>';
+    const eye = add(C, add(mul(f,6.6), mul(u,2.2)));
+    s += '<circle cx="'+f1(eye.x)+'" cy="'+f1(eye.y)+'" r="1.25" fill="var(--hair)"/>';
+    const ear = add(C, mul(f,-1.5));
+    s += '<ellipse cx="'+f1(ear.x)+'" cy="'+f1(ear.y)+'" rx="2.4" ry="3" fill="var(--skin2)"/>';
+    return s;
+  }
+  function stripes(spine){ return ''; }
+
+  // ---------- prone scene (face down, head left) ----------
+  const H = {x:196, y:116};
+  function prone(p){
+    const d1 = {x:-Math.cos(p.th1*R), y:-Math.sin(p.th1*R)};
+    const d2 = {x:-Math.cos(p.th2*R), y:-Math.sin(p.th2*R)};
+    const L = add(H, mul(d1,32));
+    const M = add(L, mul(d2,26));
+    const S = add(M, mul(d2,24));
+    const dn = {x:-Math.cos(p.th3*R), y:-Math.sin(p.th3*R)};
+    const N = add(S, mul(dn,9));
+    const C = add(S, mul(dn,19));
+    const f = {x:-Math.cos(p.face*R), y:Math.sin(p.face*R)};
+    let s = '<rect x="10" y="129" width="320" height="9" rx="4.5" fill="var(--mat)"/>';
+    // far leg
+    const K2 = {x:H.x+58, y:H.y-1}, A2 = {x:K2.x+54, y:K2.y+1}, T2 = {x:A2.x+17, y:A2.y+7};
+    s += capsule(H,K2,11,7.5,'var(--pants2)')+capsule(K2,A2,7.5,4.8,'var(--pants2)')+capsule(A2,T2,4.4,3.2,'var(--sock)');
+    // far arm
+    const shF = add(S,{x:1,y:-2});
+    const af = ik(shF, add(p.wrist,{x:4,y:-1}), 34, 31, (e1,e2)=> e1.x>e2.x?e1:e2);
+    const hdF = {x:Math.cos(p.hand*R), y:Math.sin(p.hand*R)};
+    s += capsule(shF,af.E,6,4.8,'var(--shirt2)')+capsule(af.E,af.W,4.8,3.8,'var(--shirt2)')+capsule(af.W,add(af.W,mul(hdF,9)),3.4,3,'var(--skin2)');
+    // near leg
+    const K = {x:H.x+58, y:H.y+2}, A = {x:K.x+54, y:K.y+2.5}, T = {x:A.x+18, y:A.y+6};
+    s += capsule(H,K,11.5,7.5,'var(--pants)')+capsule(K,A,7.5,4.8,'var(--pants)')+capsule(A,T,4.6,3.4,'var(--sock)');
+    // torso
+    const spine = [add(H,mul(d1,-9)), H, add(H,mul(d1,16)), L, M, S, add(S,mul(d2,6))];
+    const widths = [8, 13.5, 12.5, 11.5, 14, 13, 9];
+    s += torso(spine, widths, 'var(--shirt)');
+    // waistband
+    s += capsule(add(H,{x:-2,y:-12}), add(H,{x:-2,y:12}), 1.4, 1.4, 'var(--pants)');
+    // neck & head
+    s += capsule(S, N, 6, 5.5, 'var(--skin)') + head(C, f, true);
+    // near arm (shoulder slightly toward belly)
+    const sh = add(S,{x:2,y:2});
+    const a = ik(sh, p.wrist, 34, 31, (e1,e2)=> e1.x>e2.x?e1:e2);
+    const hd = {x:Math.cos(p.hand*R), y:Math.sin(p.hand*R)};
+    s += capsule(sh,a.E,6.2,5,'var(--shirt)')+capsule(a.E,a.W,5,4,'var(--shirt)')+capsule(a.W,add(a.W,mul(hd,10)),3.6,3.1,'var(--skin)');
+    return s;
+  }
+  function sCalc(th1,th2){
+    const d1 = {x:-Math.cos(th1*R), y:-Math.sin(th1*R)}, d2 = {x:-Math.cos(th2*R), y:-Math.sin(th2*R)};
+    return add(add(H, mul(d1,32)), mul(d2,50));
+  }
+  const S_prep = sCalc(0,0), S_el = sCalc(12,26);
+  const PRONE = {
+    flat:   {th1:0,  th2:0,  th3:-2, face:78, wrist:{x:S_prep.x+60, y:122}, hand:0},
+    prep:   {th1:0,  th2:0,  th3:-1, face:62, wrist:{x:S_prep.x+6,  y:125}, hand:180},
+    elbows: {th1:12, th2:26, th3:38, face:18, wrist:{x:S_el.x-28,   y:125}, hand:180},
+    press:  {th1:30, th2:46, th3:52, face:2,  wrist:{x:S_prep.x+6,  y:125}, hand:180}
+  };
+
+  // ---------- sitting scene (facing right) ----------
+  const HS = {x:118, y:106};
+  function sit(p){
+    const d1 = {x:Math.sin(p.ph1*R), y:-Math.cos(p.ph1*R)}, d2 = {x:Math.sin(p.ph2*R), y:-Math.cos(p.ph2*R)};
+    const L = add(HS, mul(d1,30)), M = add(L, mul(d2,24)), S = add(M, mul(d2,24));
+    const dn = {x:Math.sin(p.ph3*R), y:-Math.cos(p.ph3*R)};
+    const N = add(S, mul(dn,9)), C = add(S, mul(dn,19));
+    const f = {x:Math.cos(p.ph3*R*0.6), y:Math.sin(p.ph3*R*0.6)};
+    let s = '<rect x="70" y="117" width="92" height="8" rx="3" fill="var(--mat)"/>'+
+      '<rect x="80" y="124" width="6" height="52" rx="2" fill="var(--mat)"/><rect x="146" y="124" width="6" height="52" rx="2" fill="var(--mat)"/>'+
+      '<rect x="20" y="176" width="200" height="3" rx="1.5" fill="var(--mat)"/>';
+    const K = {x:176,y:104}, A = {x:179,y:164}, T = {x:199,y:170};
+    // far leg (slightly behind)
+    s += capsule(add(HS,{x:3,y:-3}),add(K,{x:3,y:-3}),11,7.5,'var(--pants2)')+capsule(add(K,{x:3,y:-3}),add(A,{x:4,y:0}),7,4.6,'var(--pants2)')+capsule(add(A,{x:4,y:0}),add(T,{x:4,y:0}),4.4,3.2,'var(--sock)');
+    // far arm
+    const shF = add(S,{x:-1,y:3});
+    const af = ik(shF, {x:152,y:94}, 34, 31, (e1,e2)=> e1.y>e2.y?e1:e2);
+    s += capsule(shF,af.E,6,4.8,'var(--shirt2)')+capsule(af.E,af.W,4.8,3.8,'var(--shirt2)')+capsule(af.W,add(af.W,{x:9,y:2}),3.4,3,'var(--skin2)');
+    // near leg
+    s += capsule(HS,K,12,8,'var(--pants)')+capsule(K,A,7.6,4.8,'var(--pants)')+capsule(A,T,4.7,3.4,'var(--sock)');
+    // torso
+    const spine = [add(HS,mul(d1,-9)), HS, add(HS,mul(d1,15)), L, M, S, add(S,mul(d2,6))];
+    s += torso(spine, [8, 13.5, 12.5, 11.5, 14, 13, 9], 'var(--shirt)');
+    s += capsule(add(HS,{x:-12,y:-3}), add(HS,{x:12,y:-1}), 1.4, 1.4, 'var(--pants)');
+    s += capsule(S, N, 6, 5.5, 'var(--skin)') + head(C, f, false);
+    const sh = add(S,{x:1,y:4});
+    const a = ik(sh, {x:150,y:97}, 34, 31, (e1,e2)=> e1.y>e2.y?e1:e2);
+    s += capsule(sh,a.E,6.2,5,'var(--shirt)')+capsule(a.E,a.W,5,4,'var(--shirt)')+capsule(a.W,add(a.W,{x:10,y:2}),3.6,3.1,'var(--skin)');
+    return s;
+  }
+  const SIT = {
+    neutral: {ph1:-6, ph2:7,  ph3:8},
+    arch:    {ph1:20, ph2:-11, ph3:-2},
+    back:    {ph1:9,  ph2:-3, ph3:3}
+  };
+
+  function mix(a,b,t){
+    const o = {};
+    for(const k in a){ o[k] = typeof a[k] === "object" ? {x:lerp(a[k].x,b[k].x,t), y:lerp(a[k].y,b[k].y,t)} : lerp(a[k],b[k],t); }
+    return o;
+  }
+  const ease = t => t<0?0:t>1?1:t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+  // Arrows overlays
+  function arrows(kind){
+    if(kind==="arch") return '<path d="M74 84 L96 84" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" marker-end="url(#fah)"/>';
+    if(kind==="press") return '<path d="M206 70 L206 96" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" marker-end="url(#fah)"/>';
+    return '';
+  }
+  const DEF = '<defs><marker id="fah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>';
+  function svg(scene, params, arrowKind){
+    const vb = scene==="sit" ? '40 -14 190 199' : '20 30 315 112';
+    return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+DEF+(scene==="sit"?sit(params):prone(params))+arrows(arrowKind||"")+'</svg>';
+  }
+  return {PRONE, SIT, prone, sit, mix, ease, svg};
+})();
+
+(function(){
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,"0");
+  const keyOf = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  const todayKey = () => keyOf(new Date());
+  const LS = "hrbet-vaje-v1";
+  let days = {};          // key -> {series:[{t,r,p}], prone:n, sit:n}
+  let col = null;         // db collection for this viewer, or null
+  let lsOk = true;
+
+  function blank(){ return {series:[], prone:[], sit:[]}; }
+  function norm(v){ v = v || blank(); v.series = Array.isArray(v.series) ? v.series : [];
+    ["prone","sit"].forEach(f => { if(typeof v[f] === "number") v[f] = Array(v[f]).fill(null); if(!Array.isArray(v[f])) v[f] = []; }); return v; }
+  function normAll(){ Object.keys(days).forEach(k => days[k] = norm(days[k])); }
+  function day(k){ k = k || todayKey(); days[k] = norm(days[k]); return days[k]; }
+  function nowHM(){ const d = new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+  // ---------- persistence ----------
+  function loadLocal(){
+    try{ const raw = localStorage.getItem(LS); if(raw){ const o = JSON.parse(raw); if(o && typeof o === "object"){ days = o; normAll(); } } }
+    catch(e){ lsOk = false; }
+  }
+  function saveLocal(){ try{ localStorage.setItem(LS, JSON.stringify(days)); }catch(e){ lsOk = false; } }
+  async function persist(k){
+    saveLocal();
+    if(col){
+      try{ await col.doc(k).set(clone(days[k])); setSync("Shranjeno v tvoj račun"); }
+      catch(e){ setSync("Shranjevanje v račun ni uspelo, vnos je shranjen v tej napravi"); }
+    } else { setSync(lsOk ? "Shranjeno v tej napravi" : "Shranjevanje ni na voljo"); }
+  }
+  function setSync(t){ $("syncState").textContent = t; }
+
+  async function connect(){
+    loadLocal(); render();
+    setSync(lsOk ? "Shranjeno v tej napravi" : "Shranjevanje ni na voljo");
+    try{
+      if(!window.claude || !window.claude.use) return;
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      if(!db || !user) return;
+      const uid = await user.id();
+      if(!uid) return;
+      col = db.collection("data/users/"+uid);
+      let first = true;
+      col.onSnapshot(snap => {
+        const remote = {};
+        snap.docs.forEach(d => { const v = d.data(); if(v) remote[d.id] = clone(v); });
+        if(first){
+          first = false;
+          // carry over anything logged on this device before the account answered
+          Object.keys(days).forEach(k => { if(!remote[k]) { remote[k] = days[k]; col.doc(k).set(clone(days[k])).catch(()=>{}); } });
+        }
+        days = remote; normAll(); saveLocal(); render();
+        setSync("Shranjeno v tvoj račun");
+      }, () => setSync("Povezava z računom je prekinjena, shranjujem v tej napravi"));
+    }catch(e){ /* stay local */ }
+  }
+
+  // ---------- render ----------
+  const fmtDay = k => { const [y,m,d] = k.split("-").map(Number); const dt = new Date(y,m-1,d);
+    const n = ["ned","pon","tor","sre","čet","pet","sob"][dt.getDay()]; return n+" "+d+". "+m+"."; };
+  const tagFor = r => r==="up" ? '<span class="tag t-up">bolje</span>' : r==="down" ? '<span class="tag t-down">slabše</span>' : r==="eq" ? '<span class="tag t-eq">enako</span>' : '';
+
+  // Plan: 19.–21. 10. 3x/day; 9.–11. 11. 5x/day; from 12. 11. preventive 2x/day (morning, evening)
+  function seriesTarget(k){ if(k >= "2026-11-09" && k <= "2026-11-11") return 5; if(k >= "2026-11-12") return 2; return 3; }
+  function planText(k){ if(k >= "2026-11-09" && k <= "2026-11-11") return "Danes: 5 serij (do 11. 11.), 15 min na podlakteh, vaja med sedenjem.";
+    if(k >= "2026-11-12") return "Preventiva: serija zjutraj in zvečer, vsaj 1× vaja med sedenjem, vsaj 1× 15 min na podlakteh."; return ""; }
+  function render(){
+    const t = norm(clone(days[todayKey()] || blank()));
+    const ns = t.series.length, tg = seriesTarget(todayKey());
+    $("nSeries").textContent = ns+"/"+tg;
+    $("seriesDots").innerHTML = Array.from({length:tg}, (_,i) => '<i class="'+(i<ns?"on":"")+'"></i>').join("");
+    $("stSeries").classList.toggle("done", ns>=tg);
+    $("stSit").classList.toggle("done", t.sit.length>=1);
+    $("planNote").textContent = planText(todayKey());
+    $("nProne").textContent = t.prone.length;
+    $("stProne").classList.toggle("done", t.prone.length>=1);
+    $("nSit").textContent = t.sit.length;
+    const tl = [].concat(t.series.map(x => ({t:x.t, w:"serija"})), t.prone.map(x => ({t:x, w:"15 min"})), t.sit.map(x => ({t:x, w:"sedenje"}))).filter(x => x.t).sort((a,b) => a.t < b.t ? -1 : 1);
+    $("todayTimes").textContent = tl.length ? "Danes: " + tl.map(x => x.t+" "+x.w).join(" · ") : "Danes še nisi vadil.";
+    const keys = Object.keys(days).filter(k => { const v = norm(clone(days[k])); return v.series.length || v.prone.length || v.sit.length; }).sort().reverse().slice(0,14);
+    $("histEmpty").hidden = keys.length>0;
+    const times = a => a.length ? a.map(x => x || "✓").join(", ") : '<span class="muted">–</span>';
+    $("histBody").innerHTML = keys.map(k => { const v = norm(clone(days[k])); const s = v.series;
+      const ser = s.length ? s.map(x => '<div>'+(x.t||"✓")+' '+tagFor(x.r)+(x.p!=null ? '<span class="muted" style="font-size:.78rem">bol. '+x.p+'/10</span>' : '')+'</div>').join("") : '<span class="muted">–</span>';
+      return '<tr><td>'+fmtDay(k)+(k===todayKey()?'<br><span class="muted">danes</span>':'')+'</td><td>'+times(v.sit)+'</td><td>'+times(v.prone)+'</td><td><span class="muted" style="font-size:.78rem">'+s.length+'/'+seriesTarget(k)+'</span>'+ser+'</td></tr>';
+    }).join("");
+  }
+
+  // ---------- sound / wake ----------
+  let ac = null, wake = null;
+  function beep(f, ms){ try{ if(!ac) return; const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f || 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.0001, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.25, ac.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime+(ms||180)/1000);
+    o.start(); o.stop(ac.currentTime+(ms||180)/1000+.05); }catch(e){} }
+  function buzz(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
+  // Keep the screen on: Wake Lock API where allowed, plus a muted looping inline video (works on iPhone, where wake lock is often refused).
+  let keepVid = null;
+  function keepAwakeVideo(on){
+    try{
+      if(!keepVid){
+        keepVid = document.createElement("video");
+        keepVid.setAttribute("muted",""); keepVid.setAttribute("playsinline",""); keepVid.setAttribute("loop",""); keepVid.setAttribute("aria-hidden","true");
+        keepVid.muted = true; keepVid.playsInline = true; keepVid.loop = true;
+        keepVid.style.cssText = "position:fixed;width:1px;height:1px;opacity:0.01;left:0;bottom:0;pointer-events:none";
+        keepVid.src = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMrbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlV0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHNbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABeG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAThzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAK/+EAFmdCwArZHsBEAAADAAQAAAMACDxImSABAAVoy4PLIAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAApAAAAKQAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAAChgAAAAoAAAAUc3RjbwAAAAAAAAABAAADWwAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjAuMTYuMTAwAAAACGZyZWUAAAKYbWRhdAAAAnAGBf//bNxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0wIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDE6MHgxMTEgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD00MCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAOZYiEBb///w9FAAFPf4AAAAAGQZo4CvqA";
+        document.body.appendChild(keepVid);
+      }
+      if(on){ const pr = keepVid.play(); if(pr && pr.catch) pr.catch(()=>{}); } else { keepVid.pause(); }
+    }catch(e){}
+  }
+  async function lockScreen(){
+    keepAwakeVideo(true);
+    try{ wake = await navigator.wakeLock.request("screen"); wake.addEventListener && wake.addEventListener("release", () => { wake = null; }); }catch(e){ wake = null; }
+  }
+  function unlockScreen(){ try{ wake && wake.release(); }catch(e){} wake = null; keepAwakeVideo(false); }
+
+  // ---------- programs ----------
+  function seriesPhases(){
+    const p = [];
+    for(let i=1;i<=3;i++){
+      p.push({an:{sc:"prone",to:"elbows",tr:1.6}, name:"Na podlakteh", sub:"Opri se na podlakti, boki ostanejo na podlagi. Sprosti križ in zadnjico.", dur:30, step:"Krog "+i+"/3"});
+      p.push({an:{sc:"prone",to:"flat",tr:1.6}, name:"Na podlagi", sub:"Spusti se na trebuh, roke ob telesu, sprosti se.", dur:30, step:"Krog "+i+"/3"});
+    }
+    p.push({an:{sc:"prone",to:"prep",tr:2}, name:"Pripravi se", sub:"Dlani položi pod ramena.", dur:4, step:"Dvigi"});
+    for(let r=1;r<=10;r++){
+      p.push({an:{sc:"prone",to:"press",tr:0}, name:"Dvigni trup", sub:"Iztegni roke. Boki ostanejo na podlagi, sprosti mišice v križu.", dur:4, step:"Dvigi", rep:r+"/10"});
+      p.push({an:{sc:"prone",to:"press",tr:0.3,ar:"press"}, name:"Zadrži", sub:"Dve dolgi sekundi. Sproščeno, brez napenjanja zadnjice.", dur:4, step:"Dvigi", rep:r+"/10"});
+      p.push({an:{sc:"prone",to:"prep",tr:0}, name:"Na podlago", sub:"Počasi se spusti.", dur:2.5, step:"Dvigi", rep:r+"/10"});
+    }
+    return p;
+  }
+  function pronePhases(){ return [{an:{sc:"prone",to:"elbows",tr:2}, name:"Na podlakteh", sub:"Opri se na podlakti, boki na podlagi, križ sproščen. Lahko bereš ali gledaš telefon.", dur:900, step:"15 minut"}]; }
+  function sitPhases(){
+    const p = [{an:{sc:"sit",to:"neutral",tr:0.5}, name:"Sedi naravnost", sub:"Stopala na tleh, sedi na sprednji del stola.", dur:3, step:"Sedenje"}];
+    for(let r=1;r<=10;r++){
+      p.push({an:{sc:"sit",to:"arch",tr:0}, name:"Križ naprej", sub:"Potisni križ do konca naprej, v usločenje.", dur:2, step:"Sedenje", rep:r+"/10"});
+      p.push({an:{sc:"sit",to:"arch",tr:0.3,ar:"arch"}, name:"Zadrži", sub:"Dve dolgi sekundi.", dur:4, step:"Sedenje", rep:r+"/10"});
+      p.push({an:{sc:"sit",to:"back",tr:0}, name:"Malo nazaj", sub:"Križ samo malo nazaj, ne povsem sključeno.", dur:4, step:"Sedenje", rep:r+"/10"});
+    }
+    return p;
+  }
+
+  // ---------- runner ----------
+  const C = 326.7;
+  let run = null; // {kind, phases, i, left, paused, last, timer}
+  function start(kind){
+    try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); }catch(e){ ac = null; }
+    const phases = kind==="series" ? seriesPhases() : kind==="prone" ? pronePhases() : sitPhases();
+    run = {kind, phases, i:0, left:phases[0].dur, paused:false, last:performance.now()};
+    $("runTitle").textContent = kind==="series" ? "Serija" : kind==="prone" ? "Ležanje na podlakteh" : "Vaja med sedenjem";
+    $("fb").hidden = true; $("ctrlFb").hidden = true; $("ctrl").hidden = false; $("ringBox").hidden = false;
+    $("bPause").textContent = "Pavza";
+    $("run").hidden = false; document.body.style.overflow = "hidden";
+    lockScreen(); showPhase(); beep(660,150);
+    run.timer = setInterval(tick, 100); run.raf = requestAnimationFrame(figLoop);
+  }
+  function showPhase(){
+    const p = run.phases[run.i];
+    $("runPhase").textContent = p.name; $("runSub").textContent = p.sub;
+    const rf = $("runFig");
+    if(p.an){ const pool = p.an.sc==="sit" ? FIGLIB.SIT : FIGLIB.PRONE;
+      run.anFrom = (run.anCur && run.anSc===p.an.sc) ? run.anCur : pool[p.an.to]; run.anSc = p.an.sc;
+      rf.className = p.an.sc==="sit" ? "sm" : ""; rf.hidden = false; drawRunFig(); }
+    else { rf.hidden = true; }
+    $("runStep").textContent = p.step || ""; $("runRep").textContent = p.rep ? "ponovitev "+p.rep : "";
+    paint();
+  }
+  function paint(){
+    const p = run.phases[run.i]; const s = Math.max(0, run.left);
+    $("runTime").textContent = p.dur >= 60 ? Math.floor(Math.ceil(s)/60)+":"+pad(Math.ceil(s)%60) : Math.ceil(s);
+    $("ringArc").setAttribute("stroke-dashoffset", String(C*(1 - s/p.dur)));
+  }
+  function tick(){
+    const now = performance.now(); const dt = (now - run.last)/1000; run.last = now;
+    if(run.paused) return;
+    run.left -= dt;
+    if(run.left <= 0){ next(); } else { paint(); }
+  }
+  function next(){
+    run.i++;
+    if(run.i >= run.phases.length){ finish(); return; }
+    run.left = run.phases[run.i].dur; run.last = performance.now();
+    const nm = run.phases[run.i].name;
+    beep(nm==="Dvigni trup"||nm==="Križ naprej" ? 880 : nm==="Zadrži" ? 740 : 560, 150); buzz(60);
+    showPhase();
+  }
+  function drawRunFig(){
+    if(!run) return; const p = run.phases[run.i]; if(!p || !p.an) return;
+    const pool = p.an.sc==="sit" ? FIGLIB.SIT : FIGLIB.PRONE;
+    const el = p.dur - Math.max(0, run.left);
+    const k = p.an.tr ? el / p.an.tr : el / p.dur;
+    const cur = FIGLIB.mix(run.anFrom || pool[p.an.to], pool[p.an.to], reduceMotion ? 1 : FIGLIB.ease(Math.min(1,k)));
+    run.anCur = cur;
+    $("runFig").innerHTML = FIGLIB.svg(p.an.sc, cur, k >= 1 || !p.an.tr ? (p.an.ar || "") : "");
+  }
+  function figLoop(){ if(!run) return; if(!run.paused) drawRunFig(); run.raf = requestAnimationFrame(figLoop); }
+  function stopRun(){ if(run){ clearInterval(run.timer); cancelAnimationFrame(run.raf); } run = null; unlockScreen(); $("run").hidden = true; document.body.style.overflow = ""; }
+  function finish(){
+    clearInterval(run.timer); cancelAnimationFrame(run.raf); beep(988,250); setTimeout(()=>beep(1318,300),260); buzz([80,60,80]);
+    const k = todayKey();
+    if(run.kind === "series"){
+      $("runPhase").textContent = "Serija končana"; $("runSub").textContent = "Še kratek zapis odziva, da boš imel podatke za Barbaro.";
+      $("ringBox").hidden = true; $("runFig").hidden = true; $("runRep").textContent = ""; $("runStep").textContent = "";
+      $("ctrl").hidden = true; $("fb").hidden = false; $("ctrlFb").hidden = false; $("bSave").disabled = true;
+      fbChoice = null; [...$("fb").querySelectorAll("button")].forEach(b => b.classList.remove("sel"));
+      return;
+    }
+    if(run.kind === "prone") day(k).prone.push(nowHM()); else day(k).sit.push(nowHM());
+    persist(k); render(); stopRun();
+  }
+
+  let fbChoice = null;
+  $("fb").addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if(!b) return;
+    fbChoice = b.dataset.r; [...$("fb").querySelectorAll("button")].forEach(x => x.classList.toggle("sel", x===b)); $("bSave").disabled = false; });
+  $("pain").addEventListener("input", e => $("painV").textContent = e.target.value);
+  function saveSeries(withFb){
+    const k = todayKey(); const d = new Date();
+    day(k).series.push({t: nowHM(), r: withFb ? fbChoice : null, p: withFb ? Number($("pain").value) : null});
+    persist(k); render(); stopRun();
+  }
+  $("bSave").addEventListener("click", () => saveSeries(true));
+  $("bSkipFb").addEventListener("click", () => saveSeries(false));
+
+  $("bPause").addEventListener("click", () => { if(!run) return; run.paused = !run.paused; run.last = performance.now();
+    $("bPause").textContent = run.paused ? "Nadaljuj" : "Pavza"; $("runSub").textContent = run.paused ? "Pavza. Nadaljuj, ko si pripravljen." : run.phases[run.i].sub; });
+  $("bSkip").addEventListener("click", () => { if(run) next(); });
+  $("bStop").addEventListener("click", stopRun);
+  document.addEventListener("visibilitychange", () => { if(run && document.visibilityState==="visible"){ if(!wake) lockScreen(); else keepAwakeVideo(true); } });
+
+  $("goSeries").addEventListener("click", () => start("series"));
+  $("goProne").addEventListener("click", () => start("prone"));
+  $("goSit").addEventListener("click", () => start("sit"));
+  $("addSeries").addEventListener("click", () => { const k = todayKey(); day(k).series.push({t:nowHM(), r:null, p:null}); persist(k); render(); });
+  $("addProne").addEventListener("click", () => { const k = todayKey(); day(k).prone.push(nowHM()); persist(k); render(); });
+  $("addSit").addEventListener("click", () => { const k = todayKey(); day(k).sit.push(nowHM()); persist(k); render(); });
+
+  // ---------- export / import ----------
+  $("bExport").addEventListener("click", () => {
+    const txt = JSON.stringify({app:"vaje-za-hrbet", v:1, days});
+    $("xfer").value = txt;
+    const done = () => $("xferMsg").textContent = "Dnevnik je kopiran. Prilepi ga v drugo aplikacijo in pritisni Uvozi.";
+    const fallback = () => { $("xfer").focus(); $("xfer").select(); $("xferMsg").textContent = "Besedilo je označeno. Kopiraj ga ročno (Kopiraj)."; };
+    try{ navigator.clipboard.writeText(txt).then(done, fallback); }catch(e){ fallback(); }
+  });
+  $("bImport").addEventListener("click", () => {
+    let o; try{ o = JSON.parse($("xfer").value.trim()); }catch(e){ $("xferMsg").textContent = "Besedilo ni veljaven dnevnik. Kopiraj ga znova v celoti."; return; }
+    const src = o && o.days && typeof o.days === "object" ? o.days : null;
+    if(!src){ $("xferMsg").textContent = "Besedilo ni veljaven dnevnik."; return; }
+    let n = 0;
+    Object.keys(src).forEach(k => {
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      const a = norm(clone(src[k])), b = day(k);
+      const sKey = x => (x.t||"")+"|"+(x.r||"")+"|"+(x.p==null?"":x.p);
+      const have = new Set(b.series.map(sKey));
+      a.series.forEach(x => { if(!have.has(sKey(x))){ b.series.push({t:x.t||null, r:x.r||null, p:x.p==null?null:Number(x.p)}); n++; } });
+      ["prone","sit"].forEach(f => { const hv = b[f].filter(Boolean); a[f].forEach(t => { if(t && !hv.includes(t)){ b[f].push(t); n++; } else if(!t && b[f].length < a[f].length){ b[f].push(null); n++; } }); });
+      b.series.sort((x,y) => (x.t||"") < (y.t||"") ? -1 : 1); ["prone","sit"].forEach(f => b[f].sort());
+      persist(k);
+    });
+    render(); $("xferMsg").textContent = n ? "Uvoženih vnosov: "+n+"." : "Ni novih vnosov, vse je že v dnevniku.";
+  });
+
+  // ---------- demo animations on the exercise cards ----------
+  const reduceMotion = (() => { try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
+  const DEMO = {
+    sit:   {sc:"sit", total:12, keys:[[0,"neutral"],[1,"neutral"],[3,"arch"],[7,"arch"],[11,"back"],[12,"neutral"]], ar:[3,7,"arch"]},
+    prone: {sc:"prone", total:8, keys:[[0,"flat"],[1.5,"flat"],[3.5,"elbows"],[8,"elbows"]]},
+    series:{sc:"prone", total:13, keys:[[0,"prep"],[1,"prep"],[5,"press"],[9,"press"],[11.5,"prep"],[13,"prep"]], ar:[5,9,"press"]}
+  };
+  function demoPose(d, t){
+    const pool = d.sc==="sit" ? FIGLIB.SIT : FIGLIB.PRONE; const k = d.keys;
+    for(let i=0;i<k.length-1;i++){ if(t >= k[i][0] && t <= k[i+1][0]){ const span = k[i+1][0]-k[i][0];
+      return FIGLIB.mix(pool[k[i][1]], pool[k[i+1][1]], span ? FIGLIB.ease((t-k[i][0])/span) : 1); } }
+    return pool[k[k.length-1][1]];
+  }
+  const cards = [...document.querySelectorAll(".fig[data-anim]")];
+  function drawCards(now){
+    cards.forEach(el => { const d = DEMO[el.dataset.anim]; const t = reduceMotion ? (d.ar ? d.ar[0] : d.total) : (now/1000) % d.total;
+      const ar = d.ar && t >= d.ar[0] && t <= d.ar[1] ? d.ar[2] : "";
+      el.innerHTML = FIGLIB.svg(d.sc, demoPose(d, t), ar); });
+  }
+  let lastCard = 0;
+  function cardLoop(now){ if(!run && document.visibilityState === "visible" && now - lastCard > 33){ drawCards(now); lastCard = now; } if(!reduceMotion) requestAnimationFrame(cardLoop); }
+  drawCards(performance.now()); if(!reduceMotion) requestAnimationFrame(cardLoop);
+
+  connect();
+})();
+</script>
+
+</body></html>
